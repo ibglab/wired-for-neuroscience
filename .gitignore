@@ -1,0 +1,15 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Editor / MicroPico project files created on your own machine
+.vscode/
+.micropico
+
+# Python
+__pycache__/
+*.pyc
+
+# Your own recordings and plots
+*.csv
+laptop-tools/*.png
