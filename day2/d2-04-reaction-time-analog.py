@@ -1,4 +1,4 @@
-# d2-04-reaction-time-analog.py  -  Day 2, 11:15-12:00  ·  Timing lab
+# d2-04-reaction-time-analog.py  -  Day 2, 11:00-11:45 (D2S4)  ·  Timing lab
 # =============================================================================
 # WHAT IT DOES
 #   Yesterday's reaction-time task, with the button replaced by this morning's

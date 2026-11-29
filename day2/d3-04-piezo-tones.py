@@ -1,4 +1,4 @@
-# d3-04-piezo-tones.py  -  Day 3, 11:00-12:00  ·  Actuation demo (auditory cue)
+# d3-04-piezo-tones.py  -  Day 2, 15:30-16:45 (D2S8)  ·  Motors & mechanics: the piezo
 # =============================================================================
 # WHAT IT DOES
 #   Makes a piezo buzzer produce tones of a chosen pitch and duration, then
@@ -14,8 +14,8 @@
 #
 # HOW A PITCH IS MADE
 #   PWM again, third use this week. For the LED the FREQUENCY was fixed and the
-#   duty varied; for the servo the pulse WIDTH carried the message. For a tone
-#   the frequency IS the message — 440 Hz makes the piezo push air 440 times a
+#   duty varied; for the servo (next: servo.py, servo-pot.py) the pulse WIDTH
+#   carries the message. For a tone the frequency IS the message — 440 Hz makes the piezo push air 440 times a
 #   second — and duty stays at 50%, the squarest possible wave and the loudest
 #   for a given voltage.
 #

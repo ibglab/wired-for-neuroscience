@@ -1,4 +1,4 @@
-# d1-03-rgb-traffic-light.py  -  Day 1, 10:00-10:30  ·  Tweak challenge, one answer
+# d1-03-rgb-traffic-light.py  -  Day 1, 11:15-11:45 (D1S4)  ·  Tweak challenge, one answer
 # =============================================================================
 # WHAT IT DOES
 #   Instructor's reference for the "play with it" challenge: the onboard RGB

@@ -1,4 +1,4 @@
-# d1-06-pot-to-led.py  -  Day 1, 14:30-15:15  ·  Potentiometer to analog input
+# d1-06-pot-to-led.py  -  Day 1, 14:30-15:30 (D1S8)  ·  Analog sensing: the knob sets the blink rate
 # =============================================================================
 # WHAT IT DOES
 #   Turns the knob into something you can see: the potentiometer sets how fast
@@ -12,12 +12,14 @@
 # WIRING - a potentiometer is a divider you can turn
 #   One outer leg --- 3.3 V
 #   Other outer leg --- GND
-#   Middle leg (wiper) --- GPIO9
+#   Middle leg (wiper) --- GPIO8
+#   (Day 1 wiring, as on the D1S8 slides: pot on GPIO8, LDR divider on GPIO9.
+#    From Day 2 on the two swap: LDR on GPIO8, pot on GPIO9.)
 #
 #   Reverse the two outer legs and the knob works backwards. Nothing breaks.
 #
 # PIN CONFIGURATION
-POT_PIN = 9            # must be GPIO1-GPIO10 (ADC1); workshop: pot on GPIO9
+POT_PIN = 8            # must be GPIO1-GPIO10 (ADC1); Day 1: pot on GPIO8
 LED_PIN = 5
 MIN_PERIOD_MS = 40     # fastest blink, knob at one end
 MAX_PERIOD_MS = 1200   # slowest blink, knob at the other end

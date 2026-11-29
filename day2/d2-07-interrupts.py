@@ -1,4 +1,4 @@
-# d2-07-interrupts.py  -  Day 2, 15:15-15:45  ·  Interrupts vs polling (live demo)
+# d2-07-interrupts.py  -  Day 2, 14:15-14:45 (D2S7)  ·  Interrupts vs polling (live demo)
 # =============================================================================
 # THE TWO WAYS TO NOTICE SOMETHING HAPPENED
 #   POLLING     your loop keeps asking "has it happened yet?"
@@ -29,11 +29,12 @@ PHASE_SECONDS = 15
 # =============================================================================
 
 from machine import Pin
+import machine
 import time
 
 pin = Pin(INPUT_PIN, Pin.IN, Pin.PULL_UP)
 
-irq_count = 0
+presses = 0
 last_irq_ms = 0
 DEBOUNCE_MS = 30
 
@@ -44,10 +45,10 @@ def on_edge(p):
     Everything this function does happens with the main program frozen, so a
     slow handler here is worse than a slow loop out there.
     """
-    global irq_count, last_irq_ms
+    global presses, last_irq_ms
     now = time.ticks_ms()
     if time.ticks_diff(now, last_irq_ms) > DEBOUNCE_MS:
-        irq_count += 1
+        presses += 1
         last_irq_ms = now
 
 
@@ -68,9 +69,13 @@ def poll_once():
 
 
 def run_phase(name, busy_ms):
-    global polled_count, irq_count
+    global polled_count, presses
     polled_count = 0
-    irq_count = 0
+    # presses is shared with the handler. Reset it with interrupts switched
+    # off for those few lines, so a press cannot land half-way through.
+    st = machine.disable_irq()
+    presses = 0
+    machine.enable_irq(st)
     print("")
     print("--- {} - {} seconds. Press as fast as you can. ---".format(name, PHASE_SECONDS))
     end = time.ticks_add(time.ticks_ms(), PHASE_SECONDS * 1000)
@@ -83,8 +88,11 @@ def run_phase(name, busy_ms):
             time.sleep_ms(busy_ms)
         else:
             time.sleep_ms(1)
-    print("polled: {}    interrupt: {}".format(polled_count, irq_count))
-    return polled_count, irq_count
+    st = machine.disable_irq()      # read the shared counter safely
+    n = presses
+    machine.enable_irq(st)
+    print("polled: {}    interrupt: {}".format(polled_count, n))
+    return polled_count, n
 
 
 try:

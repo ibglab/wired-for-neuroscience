@@ -11,7 +11,7 @@ To run one: open it in VS Code, connect with MicroPico, and click **Run** (or
 |---|------|--------------------|---------|---------|
 | 1 | [`blink.py`](blink.py) | An output pin, and a loop | D1S4 First circuit | [schematic](figures/1-blink-schematic.png) · [wiring](figures/1-blink-wiring.png) |
 | 2 | [`button.py`](button.py) | An input pin, pull-ups, debouncing | D1S6 Push-button input | [schematic](figures/2-button-schematic.png) · [wiring](figures/2-button-wiring.png) |
-| 3 | [`analog_read.py`](analog_read.py) | A continuous value, and the ADC's limits | D1S8 Analog sensing | [schematic](figures/3-analog_read-schematic.png) · [wiring](figures/3-analog_read-wiring.png) |
+| 3 | [`analog_read.py`](analog_read.py) | A continuous value, and the ADC's limits | D1S8 Analog sensing (`ANALOG_PIN = 9` for the LDR on Day 1) | [schematic](figures/3-analog_read-schematic.png) · [wiring](figures/3-analog_read-wiring.png) |
 | 4 | [`i2c_scan.py`](i2c_scan.py) | A bus, an address, and how to isolate a fault | D3S3 I²C | [schematic](figures/4-i2c_scan-schematic.png) · [wiring](figures/4-i2c_scan-wiring.png) |
 | 5 | [`servo.py`](servo.py) | Actuation, pulse widths, and separate supplies | D2S8 Motors & mechanics | [schematic](figures/5-servo-schematic.png) · [wiring](figures/5-servo-wiring.png) |
 | 6 | [`wifi_webserver.py`](wifi_webserver.py) | The network as a fourth output channel | D3S7 WiFi | [schematic](figures/6-wifi_webserver-schematic.png) · [wiring](figures/6-wifi_webserver-wiring.png) |

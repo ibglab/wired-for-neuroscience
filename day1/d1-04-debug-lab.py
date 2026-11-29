@@ -1,4 +1,4 @@
-# d1-04-debug-lab.py  -  Day 1, 11:15-11:45  ·  Modifying and debugging mini-lab
+# d1-04-debug-lab.py  -  Day 1, 11:45-12:15 (D1S5)  ·  Modifying and debugging mini-lab
 # =============================================================================
 # WHAT THIS SESSION IS FOR
 #   Two deliberately broken LED circuits, diagnosed with a multimeter rather

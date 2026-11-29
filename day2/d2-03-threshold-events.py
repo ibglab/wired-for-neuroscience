@@ -1,4 +1,4 @@
-# d2-03-threshold-events.py  -  Day 2, 10:00-10:45  ·  Event detection from an analog signal
+# d2-03-threshold-events.py  -  Day 2, 10:00-10:45 (D2S3)  ·  Event detection from an analog signal
 # =============================================================================
 # THE PROBLEM
 #   A sensor gives you a continuous number. An experiment needs discrete
@@ -18,7 +18,7 @@
 #   it comes back past a nearer one. The gap between them has to be bigger
 #   than the noise — which is why we measure the noise first.
 #
-# WIRING - the LDR divider from Day 1
+# WIRING - the LDR divider from this morning (D2S2)
 #   3.3 V --- LDR --- GPIO8 --- 10 kohm --- GND
 #   (an FSR works here too - same divider, different part. Workshop convention:
 #    FSR on GPIO10, so set SENSOR_PIN = 10 and DIRECTION = "up", since pressing

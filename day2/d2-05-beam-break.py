@@ -1,4 +1,4 @@
-# d2-05-beam-break.py  -  Day 2, 12:00-12:40  ·  Beam-break sensor
+# d2-05-beam-break.py  -  Day 2, 11:45-12:30 (D2S5)  ·  Beam-break sensor
 # =============================================================================
 # WHAT IT DOES
 #   Reads an infrared break-beam pair — the first DIGITAL event sensor of the
@@ -17,8 +17,9 @@
 #   digital cousin of the noise you handled with hysteresis this morning.
 #
 # WIRING
-#   Receiver (3-wire):  3-5 V --- red     GND --- black     OUT --- GPIO15
-#   Emitter  (2-wire):  3-5 V --- red     GND --- black
+#   Receiver (3-wire):  3.3 V --- red     GND --- black     OUT (white) --- GPIO15
+#   Emitter  (2-wire):  3.3 V --- red     GND --- black
+#   Power both from 3.3 V so OUT can never go above 3.3 V. Never 5 V into a GPIO.
 #
 #   The receiver needs a pull-up. Most modules have one; if the reading never
 #   changes, set BEAM_PULLUP = True below to use the ESP32's internal one.

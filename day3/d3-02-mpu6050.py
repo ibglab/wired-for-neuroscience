@@ -1,11 +1,11 @@
-# d3-02-mpu6050.py  -  Day 3, 09:45-10:30  ·  MPU6050 (build)
+# d3-02-mpu6050.py  -  Day 3, 11:00-11:45  ·  MPU6050 build (after D3S3)
 # =============================================================================
 # WHAT IT DOES
 #   Reads acceleration and rotation from an MPU6050 over I2C, prints a stable
 #   subset first, then classifies the board's posture: flat, tilted left,
 #   tilted right, nose up, nose down, or moving.
 #
-#   No bus scan needed — you found this module's address yesterday.
+#   Run i2c_scan.py first (D3S3) - it gives you this module's address.
 #
 # WHAT AN IMU ACTUALLY MEASURES
 #   The accelerometer measures every force on the chip, and gravity is one.
@@ -18,7 +18,7 @@
 #   when still no matter how the board is oriented, and it drifts if you
 #   integrate it. Use it for "is it turning", not for "which way is it facing".
 #
-# WIRING - the four wires from yesterday
+# WIRING - the same four wires as the scan
 #   VCC --- 3.3 V     GND --- GND     SDA --- GPIO11     SCL --- GPIO12
 #
 # PIN CONFIGURATION

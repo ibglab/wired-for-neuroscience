@@ -61,19 +61,22 @@ version afterwards teaches more than starting from it.
 ## Pin map (same all week)
 
 Every program, and every final project, uses the same pins. Once you've wired
-something, it stays where it is.
+something, it stays where it is. The one exception: on Day 1 the LDR and the
+potentiometer swap places (LDR on GPIO9, pot on GPIO8), as on the Day 1 slides.
+Rewire them at the start of Day 2.
 
 | Part | GPIO | Note |
 |------|------|------|
 | LED | 5 | always through a 220–330 Ω resistor |
 | Push-button | 4 | other leg to GND; uses the internal pull-up (pressed reads 0) |
 | Piezo buzzer | 7 | through a 100 Ω resistor |
-| LDR divider | 8 | first analog input |
-| Potentiometer wiper | 9 | second analog input |
+| LDR divider | 8 | first analog input (**Day 1 only: GPIO9**) |
+| Potentiometer wiper | 9 | second analog input (**Day 1 only: GPIO8**) |
 | FSR divider | 10 | third analog input |
 | I²C SDA / SCL | 11 / 12 | MPU6050 |
 | DHT11 data | 13 | |
 | Beam-break receiver | 15 | |
+| Second beam-break receiver | 16 | D2S6 two-beam state machine only |
 | HC-SR04 TRIG / ECHO | 17 / 18 | ECHO **through a 1 kΩ / 2 kΩ divider** |
 | Servo signal | 21 | servo powered from the separate 5 V supply |
 | Onboard RGB LED | 48 | built in, no wiring |

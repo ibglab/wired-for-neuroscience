@@ -13,15 +13,17 @@ Programs marked *(starter)* are in [`../starter/`](../starter/). Drawings are in
 | | `blink.py` *(starter)* | The same blink, now on a breadboard LED on GPIO5 | [schematic](../starter/figures/1-blink-schematic.png) · [wiring](../starter/figures/1-blink-wiring.png) |
 | D1S5 Modifying & debugging | [`d1-04-debug-lab.py`](d1-04-debug-lab.py) | Holds GPIO5 HIGH/LOW for 10 s at a time so you can measure the circuit with a multimeter | [schematic](figures/d1-04-debug-lab-schematic.png) · [wiring](figures/d1-04-debug-lab-wiring.png) |
 | D1S6 Push-button input | `button.py` *(starter)* | Button on GPIO4 controls the LED | [schematic](../starter/figures/2-button-schematic.png) · [wiring](../starter/figures/2-button-wiring.png) |
-| D1S8 Analog sensing | `analog_read.py` *(starter)* | Reads a voltage divider (LDR or pot) and prints the value | [schematic](../starter/figures/3-analog_read-schematic.png) · [wiring](../starter/figures/3-analog_read-wiring.png) |
-| | [`d1-06-pot-to-led.py`](d1-06-pot-to-led.py) | The potentiometer sets how fast the LED blinks | [schematic](figures/d1-06-pot-to-led-schematic.png) · [wiring](figures/d1-06-pot-to-led-wiring.png) ⚠ |
-| D1S9 PWM *(optional)* | [`d1-08-pwm-brightness.py`](d1-08-pwm-brightness.py) | Fades the LED, then lets the knob set its brightness | [schematic](figures/d1-08-pwm-brightness-schematic.png) · [wiring](figures/d1-08-pwm-brightness-wiring.png) ⚠ |
+| D1S8 Analog sensing | [`d1-05-analog-read.py`](d1-05-analog-read.py) | Reads one analog pin and prints the raw value and volts — no LED. LDR on GPIO9 (set `ANALOG_PIN = 8` for the pot) | [schematic](figures/d1-05-analog-read-schematic.png) · [wiring](figures/d1-05-analog-read-wiring.png) |
+| | `analog_read.py` *(starter)* | The baseline table: same reading, plus the min and max seen. Set `ANALOG_PIN = 9` for the LDR | [schematic](../starter/figures/3-analog_read-schematic.png) · [wiring](../starter/figures/3-analog_read-wiring.png) |
+| | [`d1-06-pot-to-led.py`](d1-06-pot-to-led.py) | The potentiometer (GPIO8) sets how fast the LED blinks | [schematic](figures/d1-06-pot-to-led-schematic.png) · [wiring](figures/d1-06-pot-to-led-wiring.png) |
 | D1S10 Challenge: reaction time | [`d1-07-reaction-time.py`](d1-07-reaction-time.py) | Random 1–3 s wait, LED cue, time to button press, 10 trials | [schematic](figures/d1-07-reaction-time-schematic.png) · [wiring](figures/d1-07-reaction-time-wiring.png) |
 
-> **⚠ Potentiometer pin:** the drawings for `d1-06` and `d1-08` show the
-> potentiometer wiper on **GPIO8**, but the programs use **GPIO9** (GPIO8 is
-> now reserved for the LDR). Either wire the wiper to GPIO9, or wire it as
-> drawn and change `POT_PIN = 9` to `POT_PIN = 8` at the top of the file.
+> **Day 1 analog pins:** potentiometer wiper on **GPIO8**, LDR divider on
+> **GPIO9**, as on the D1S8 slides. On Day 2 the two swap (LDR on GPIO8, pot on
+> GPIO9) and stay that way for the rest of the week.
+>
+> **PWM** (`d1-08-pwm-brightness.py`) moved to Day 2, 15:00 — see
+> [`../day2/README.md`](../day2/README.md).
 
 ## The reaction-time challenge
 
@@ -40,5 +42,4 @@ response.
 - 3.3 V logic, ground, polarity, and why an LED always needs a series resistor
 - Inputs vs outputs; the internal pull-up and why an unconnected input "floats"
 - Voltage dividers and the analog-to-digital converter (readings run 0–65535)
-- PWM: faking "half on" by switching on and off very fast
 - `time.ticks_ms()` and `time.ticks_diff()` for timing

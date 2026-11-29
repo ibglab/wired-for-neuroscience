@@ -1,7 +1,7 @@
-# d2-02-csv-logging.py  -  Day 2, 09:20-10:00  ·  Analog sensing and live logging
+# d2-02-csv-logging.py  -  Day 2, 09:20-10:00 (D2S2)  ·  Analog sensing and live logging
 # =============================================================================
 # WHAT IT DOES
-#   Reads the potentiometer (and the LDR, if you wire the second divider) on a
+#   Reads the potentiometer and the LDR (two dividers, both on ADC1) on a
 #   fixed schedule and prints rows in one fixed format:
 #
 #       timestamp_ms,sensor,value
@@ -23,7 +23,9 @@
 #
 # WIRING
 #   LDR divider: 3.3 V -- LDR -- GPIO8 -- 10k -- GND
-#   Potentiometer (second channel): outer legs to 3.3 V and GND, wiper to GPIO9
+#   Potentiometer: outer legs to 3.3 V and GND, wiper to GPIO9
+#   New convention from today, all week: LDR on GPIO8, pot on GPIO9, FSR on
+#   GPIO10. (On Day 1 the pot was on GPIO8 and the LDR on GPIO9 - rewire.)
 #
 # PIN CONFIGURATION
 POT_PIN = 9            # ADC1 only: GPIO1-GPIO10

@@ -1,4 +1,4 @@
-# d1-08-pwm-brightness.py  -  Day 1, 16:30-16:50  ·  PWM (optional block)
+# d1-08-pwm-brightness.py  -  Day 2, 15:00-15:30 (D1S9, moved from Day 1)  ·  PWM
 # =============================================================================
 # THE IDEA
 #   A GPIO pin has two states, on and off. It cannot output half a volt. So how
@@ -16,16 +16,21 @@
 # WHAT THIS PROGRAM DOES
 #   Part 1: fades the LED up and down a few times, printing the duty cycle.
 #   Part 2: hands control to the potentiometer, so the knob sets brightness
-#           directly — the same knob that set blink RATE in the last block.
+#           directly — the same knob that set the blink RATE on Day 1.
+#           Set CURVE = True to try the squared version from the slides.
 #
-# WIRING - unchanged from the last two blocks
+# WIRING - the Day 2 board, nothing to rewire
 #   GPIO5 ---[ 220-330 ohm ]--- LED --- GND
 #   Potentiometer: outer legs to 3.3 V and GND, wiper to GPIO9
+#   (Day 2 convention. On Day 1 the pot was on GPIO8 - if yours still is,
+#    set POT_PIN = 8.)
 #
 # PIN CONFIGURATION
 LED_PIN = 5
-POT_PIN = 9
-PWM_FREQ = 1000        # 1 kHz - far above the eye's flicker threshold
+POT_PIN = 9            # Day 2 convention: pot on GPIO9, LDR on GPIO8
+PWM_FREQ = 1000        # 1 kHz - far above the eye's flicker threshold.
+                       # Try 5, then raise it until the flicker disappears.
+CURVE = False          # True = square the knob reading (finer steps when dim)
 FADE_CYCLES = 3
 # =============================================================================
 
@@ -58,10 +63,15 @@ try:
     last_print = time.ticks_ms()
     while True:
         raw = pot.read_u16()
-        led.duty_u16(raw)          # the ADC range and the PWM range both fit
+        if CURVE:
+            # squared: the dim end gets finer steps (see the note at the end)
+            duty = int((raw / 65535) ** 2 * 65535)
+        else:
+            duty = raw             # the ADC range and the PWM range both fit
                                    # 0-65535, so no arithmetic is needed at all
+        led.duty_u16(duty)
         if time.ticks_diff(time.ticks_ms(), last_print) > 300:
-            print("{:<8} {:.0f}".format(raw, raw / 65535 * 100))
+            print("{:<8} {:.0f}".format(raw, duty / 65535 * 100))
             last_print = time.ticks_ms()
         time.sleep_ms(20)
 
@@ -75,6 +85,6 @@ except KeyboardInterrupt:
 #   Brightness here is not linear. Duty 50% does not look half as bright as
 #   100%, because the eye responds roughly logarithmically to light. If you
 #   ever need perceptually even steps, the duty values have to be curved, not
-#   evenly spaced — the same problem turns up whenever a physical quantity is
-#   mapped onto a human judgement.
+#   evenly spaced (CURVE = True is the simplest version) — the same problem
+#   turns up whenever a physical quantity is mapped onto a human judgement.
 # -----------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-# d1-03-rgb-blink.py  -  Day 1, 10:00-10:30  ·  First circuit, part 1 (onboard LED)
+# d1-03-rgb-blink.py  -  Day 1, 11:15-11:45 (D1S4)  ·  First circuit, part 1 (onboard LED)
 # =============================================================================
 # WHAT IT DOES
 #   Blinks the board's own RGB LED once per second, forever. No wiring needed.

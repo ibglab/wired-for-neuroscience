@@ -1,4 +1,4 @@
-# d1-07-reaction-time.py  -  Day 1, 15:30-16:30  ·  Reaction-time device
+# d1-07-reaction-time.py  -  Day 1, 15:45-16:45 (D1S10)  ·  Reaction-time device
 # =============================================================================
 # THE SPECIFICATION YOU WERE GIVEN
 #   Press START. Wait a random 1-3 seconds. Turn on the LED. Measure how

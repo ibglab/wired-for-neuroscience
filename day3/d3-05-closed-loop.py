@@ -1,4 +1,4 @@
-# d3-05-closed-loop.py  -  Day 3, 13:30-14:15  ·  Closed-loop mini-build
+# d3-05-closed-loop.py  -  Day 3, extra (not a scheduled session)  ·  Closed-loop mini-build
 # =============================================================================
 # WHAT IT DOES
 #   Closes the loop for the first time: a sensor threshold fires an output.
