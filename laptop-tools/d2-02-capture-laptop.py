@@ -67,8 +67,16 @@ def main():
         return
     port, outfile = sys.argv[1], sys.argv[2]
 
+    # Open with DTR and RTS released. On ESP32 boards with a USB-to-serial chip
+    # (CH343, CP2102) those two lines drive the reset and BOOT pins: left
+    # asserted, they can hold the board in reset or restart it in download mode,
+    # and then MicroPython never runs.
+    ser = serial.Serial()
+    ser.port, ser.baudrate, ser.timeout = port, BAUD, 0.2
+    ser.dtr = False
+    ser.rts = False
     try:
-        ser = serial.Serial(port, BAUD, timeout=0.2)
+        ser.open()
     except serial.SerialException as e:
         sys.exit("cannot open {}: {}\n"
                  "Is MicroPico (or another terminal) still connected? Disconnect it first.".format(port, e))
@@ -76,12 +84,19 @@ def main():
     # Opening the port can reset the board on some laptops. Give it time to
     # boot, then stop whatever is running and start the logger from a clean REPL.
     time.sleep(2.0)
+    boot = ser.read(ser.in_waiting or 1).decode("utf-8", errors="replace")
+    if "DOWNLOAD" in boot or "waiting for download" in boot:
+        ser.close()
+        sys.exit("The board started in download mode, not MicroPython.\n"
+                 "Press its RST (reset) button once - not BOOT - and run this again.")
     ser.write(b"\x03\x03")
     time.sleep(0.3)
     ser.reset_input_buffer()
     ser.write("exec(open('{}').read())\r".format(BOARD_PROGRAM).encode())
 
     rows = 0
+    t0 = time.time()
+    hinted = False
     started = time.strftime("%Y-%m-%d %H:%M:%S")
     print("recording {} -> {}   (started {}, Ctrl-C to stop)".format(port, outfile, started))
 
@@ -90,6 +105,10 @@ def main():
         try:
             while True:
                 line = ser.readline().decode("utf-8", errors="replace").strip()
+                if rows == 0 and not hinted and time.time() - t0 > 5:
+                    hinted = True
+                    print("\nNo data rows after 5 s. Check: is {} on the board? Press RST once, "
+                          "then run this again.".format(BOARD_PROGRAM))
                 # Keep data rows that carry a trailing comment ("1022,beam,0   # broken"),
                 # saving only the three columns.
                 if "#" in line and ROW.match(line.split("#", 1)[0].strip()):
